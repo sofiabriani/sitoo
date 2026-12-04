@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <!-- Adatta il layout a smartphone, tablet e computer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP LIFE — Cronache, Storie e Retroscena</title>
+
+    <!-- Due font editoriali da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon nella scheda del browser -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+
+    <style>
+        /* --- PALETTE ELEGANTE E AD ALTO CONTRASTO --- */
+        :root {
+            --sfondo-pag: #faf7f2;       /* Avorio caldo stile rivista editoriale */
+            --superficie: #ffffff;       /* Bianco per i riquadri di lettura */
+            --inchiostro: #171513;       /* Nero carbone per i testi */
+            --inchiostro-soft: #1b1b1b;  /* Grigio caldo per didascalie e riassunti */
+            --oro: #7b1e1e;              /* Oro sobrio per dettagli e date */
+            --bordo: #e6dfd3;            /* Linea sottile per separare le notizie */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--sfondo-pag);
+            color: var(--inchiostro);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .titolo-dettaglio {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* --- HERO CON TITOLO MOLTO GRANDE, FOTO NITIDA E SOTTOTITOLO PIÙ PICCOLO --- */
+        .hero {
+            position: relative;
+            min-height: 76vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            color: #ffffff;
+            background-image:
+                linear-gradient(rgba(12, 10, 9, 0.68), rgba(12, 10, 9, 0.84)),
+                url("img/img:sfondo.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-contenuto {
+            max-width: 760px;
+            z-index: 2;
+        }
+
+        .occhietto-hero {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffffff;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.8rem, 11vw, 7.2rem);
+            font-weight: 700;
+            line-height: 0.94;
+            letter-spacing: 0.03em;
+            margin-bottom: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .sottotitolo-hero {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #e8e3da;
+            max-width: 560px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+        }
+
+        .pulsante-scroll {
+            display: inline-block;
+            padding: 0.8rem 1.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .pulsante-scroll:hover {
+            background-color: #ffffff;
+            border-color: #ffffff;
+            color: var(--inchiostro);
+        }
+
+        /* --- SEZIONE NOTIZIE IN ORDINE CRONOLOGICO --- */
+        .sezione-feed {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 3.5rem 1.4rem 5rem;
+        }
+
+        .intestazione-sezione {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--bordo);
+        }
+
+        .intestazione-sezione h2 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--inchiostro);
+        }
+
+        .intestazione-sezione span {
+            font-size: 0.85rem;
+            color: var(--inchiostro-soft);
+        }
+
+        .notizia-item {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 1.7rem;
+            align-items: center;
+            padding-bottom: 2.4rem;
+            margin-bottom: 2.4rem;
+            border-bottom: 1px solid var(--bordo);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .notizia-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .notizia-item:hover {
+            transform: translateX(4px);
+        }
+
+        .notizia-foto-box {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #e7e1d6;
+        }
+
+        .notizia-foto-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .notizia-item:hover .notizia-foto-box img {
+            transform: scale(1.04);
+        }
+
+        .notizia-data {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--oro);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .notizia-item h3 {
+            font-size: 1.75rem;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+            color: var(--inchiostro);
+        }
+
+        .notizia-breve {
+            color: var(--inchiostro-soft);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .link-leggi {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--inchiostro);
+            border-bottom: 1px solid var(--oro);
+            padding-bottom: 2px;
+            display: inline-block;
+        }
+
+        .notizia-item:hover .link-leggi {
+            color: var(--oro);
+        }
+
+        /* --- PAGINA / SCHEDA DI APPROFONDIMENTO AL CLICK --- */
+        .dettaglio-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(17, 15, 13, 0.78);
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-y: auto;
+            padding: 2.5rem 1.2rem;
+            z-index: 200;
+        }
+
+        .dettaglio-backdrop.aperta {
+            display: flex;
+        }
+
+        .scheda-dettaglio {
+            background-color: var(--superficie);
+            color: var(--inchiostro);
+            max-width: 720px;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            margin: auto;
+        }
+
+        .dettaglio-barra-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--bordo);
+            background-color: var(--sfondo-pag);
+        }
+
+        .btn-chiudi {
+            background-color: var(--inchiostro);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-chiudi:hover {
+            opacity: 0.85;
+        }
+
+        .dettaglio-foto {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dettaglio-corpo {
+            padding: 2rem 1.8rem 2.4rem;
+        }
+
+        .titolo-dettaglio {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .dettaglio-testo p {
+            margin-bottom: 1.1rem;
+            color: var(--inchiostro-soft);
+            font-size: 1rem;
+        }
+
+        .dettaglio-testo p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--bordo);
+            padding: 2.2rem 1.4rem;
+            text-align: center;
+            color: var(--inchiostro-soft);
+            font-size: 0.86rem;
+            background-color: var(--sfondo-pag);
+        }
+
+        /* --- RESPONSIVE PER SMARTPHONE --- */
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 68vh;
+                padding: 3.5rem 1.2rem;
+            }
+
+            .notizia-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .notizia-foto-box {
+                aspect-ratio: 16 / 10;
+            }
+
+            .dettaglio-corpo {
+                padding: 1.5rem 1.2rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME / HERO CON TITOLO GRANDE E SOTTOTITOLO PIÙ PICCOLO -->
+    <header class="hero">
+        <div class="hero-contenuto">
+            <span class="occhietto-hero">Rivista digitale indipendente</span>
+            <h1>VIP LIFE</h1>
+            <p class="sottotitolo-hero">
+                Un giornale online dedicato alle storie, agli eventi e ai retroscena che attirano l'attenzione del pubblico, raccolti in un unico flusso senza etichette rigide. Dalle interviste televisive ai documentari, fino ai programmi TV, agli sportivi e ai matrimoni reali: scorri le notizie in ordine di uscita e apri quelle che vuoi approfondire.
+            </p>
+            <a href="#notizie" class="pulsante-scroll">Scorri le notizie ↓</a>
+        </div>
+    </header>
+
+    <!-- ELENCO SCORREVOLE ORDINATO AUTOMATICAMENTE DALLA PIÙ RECENTE -->
+    <main id="notizie" class="sezione-feed">
+        <div class="intestazione-sezione">
+            <h2>Ultime uscite</h2>
+
+        </div>
+
+        <div id="feed-notizie"></div>
+    </main>
+
+    <!-- SCHEDA DI APPROFONDIMENTO QUANDO CLICCHI SU UNA NOTIZIA -->
+    <div id="pannello-dettaglio" class="dettaglio-backdrop" onclick="chiudiSeSfondo(event)">
+        <article class="scheda-dettaglio" role="dialog" aria-modal="true" aria-labelledby="dettaglio-titolo">
+            <div class="dettaglio-barra-top">
+                <span id="dettaglio-data" class="notizia-data" style="margin-bottom: 0;"></span>
+                <button class="btn-chiudi" onclick="chiudiDettaglio()">Chiudi ✕</button>
+            </div>
+            <img id="dettaglio-img" class="dettaglio-foto" src="" alt="">
+            <div class="dettaglio-corpo">
+                <h2 id="dettaglio-titolo" class="titolo-dettaglio"></h2>
+                <div id="dettaglio-testo" class="dettaglio-testo"></div>
+            </div>
+        </article>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>VIP LIFE</strong> — a cura di Sofia Briani </p>
+    </footer>
+
+   
+
+<script>
+        const NOTIZIE = [
+           {
+                id: "tony-effe-belve-fagnani",
+                dataISO: "2026-12-01",
+                dataVisibile: "01 Dicembre 2026",
+                titolo: "Tony Effe a Belve: confessioni senza filtri su Sanremo, Fedez e il passato",
+                breve: "Davanti a Francesca Fagnani il rapper romano ripercorre l'adolescenza, le vecchie tensioni e le polemiche del momento, accendendo subito il dibattito sui social.",
+                foto: "img/img:tony.webp",
+                alt: "Tony Effe ospite nello studio di Belve",
+                approfondimento: [
+                    "Ospite di Francesca Fagnani nella puntata di Belve andata in onda il 1 dicembre 2026 su Rai 2, Tony Effe ha affrontato senza giri di parole temi personali, musicali e di cronaca legata allo spettacolo.",
+                    "Nel corso dell'intervista il rapper ha parlato del suo passato a Roma, dei cambiamenti affrontati nel tempo e si è soffermato anche su retroscena legati al mondo della musica e ai social, tra cui i vecchi contrasti con Fedez e le voci su Chiara Ferragni e Vittoria Ceretti.",
+                    "Non sono mancati passaggi più intimi sul rapporto con il denaro, sulle difficoltà superate e su come si è evoluto il suo modo di stare sotto i riflettori, regalando clip destinate a far discutere ben oltre la messa in onda."
+                ]
+            },
+        {
+                id: "x-factor-2026-finale-assago",
+                dataISO: "2026-12-03",
+                dataVisibile: "03 Dicembre 2026",
+                titolo: "X Factor 2026, la finale all'Unipol Forum: quattro artisti in gara per il titolo",
+                breve: "L'edizione condotta da Giorgia arriva all'ultima serata con Alex Fontana, i Mad-Dog, Patrizia Napolano e Giacomo Calò, uno per ciascun giudice.",
+                foto: "img/img:xxfactor.jpeg",
+                alt: "Finale di X Factor 2026 all'Unipol Forum di Assago",
+                approfondimento: [
+                    "Calano i riflettori sulla ventesima edizione di X Factor con la finalissima in programma il 3 dicembre 2026 dall'Unipol Forum di Assago, in diretta su Sky Uno e NOW e in chiaro anche su TV8 e Cielo, con la conduzione di Giorgia e gli ospiti Elisa e Afrojack.",
+                    "A contendersi la vittoria finale sono quattro concorrenti, ciascuno in rappresentanza di uno dei quattro giudici: Alex Fontana per Jake La Furia, la band sassarese dei Mad-Dog per Paola Iezzi, Patrizia Napolano per Irama e Giacomo Calò per Francesco Gabbani.",
+                    "Tra cover, cavalli di battaglia e inediti presentati nelle ultime settimane, la sfida arriva all'atto conclusivo con l'attenzione divisa tra i favoriti dei pronostici e le sorprese della serata."
+                ]
+            },
+         {
+                id: "davis-cup-sfide-e-azzurri",
+                dataISO: "2026-11-25",
+                dataVisibile: "25 Novembre 2026",
+                titolo: "Coppa Davis: sfide per squadre, atmosfera da tifo e riflettori sul tennis",
+                breve: "A differenza del circuito individuale, la Davis Cup trasforma il tennis in una sfida tra nazionali dove contano il gruppo, il doppio e i nervi saldi.",
+                foto: "img/img:daviscup.jpg",
+                alt: "Campo da tennis durante una sfida di Coppa Davis",
+                approfondimento: [
+                    "La Coppa Davis resta uno degli appuntamenti più particolari del calendario tennistico perché sposta l'attenzione dal singolo giocatore allo spirito di squadra e al sostegno del pubblico.",
+                    "Tra singolari tirati, scelte tecniche di formazione e il peso spesso decisivo del doppio, ogni incontro porta con sé un clima diverso rispetto ai tornei tradizionali.",
+                    "Per questo le grandi sfide della Davis Cup finiscono puntualmente al centro delle discussioni sportive e social, unendo risultati in campo e storie dei protagonisti."
+                ]
+            },
+            {
+                id: "geolier-primo-spotify-wrapped-2026",
+                dataISO: "2026-12-03",
+                dataVisibile: "03 Dicembre 2026",
+                titolo: "Geolier è l'artista più ascoltato in Italia su Spotify Wrapped 2026",
+                breve: "Con l'uscita delle classifiche annuali dello streaming, il rapper napoletano si conferma al vertice degli ascolti italiani mentre Bad Bunny guida quella globale.",
+                foto: "img/img:geolier.webp",
+                alt: "Geolier durante un evento musicale",
+                approfondimento: [
+                    "L'uscita di Spotify Wrapped 2026 ha acceso come ogni anno la condivisione delle classifiche personali sui social e ha incoronato Geolier come artista più ascoltato in Italia.",
+                    "Un risultato che conferma il peso costante della sua musica nel panorama italiano e la capacità di tenere insieme numeri altissimi sulle piattaforme e un forte legame con il pubblico."
+                ]
+            },
+            {
+                id: "chanel-roma-palazzo-farnese-2026",
+                dataISO: "2026-12-03",
+                dataVisibile: "03 Dicembre 2026",
+                titolo: "Chanel sceglie Roma: la sfilata Métiers d'art incanta Palazzo Farnese",
+                breve: "Matthieu Blazy porta nella Capitale una collezione che intreccia alta sartorialità, atmosfere cinematografiche e omaggi all'artigianato italiano.",
+                foto: "img/img:chanel.jpg",
+                alt: "Sfilata Chanel Métiers d'art a Roma",
+                approfondimento: [
+                    "La grande moda internazionale accende i riflettori su Roma con la presentazione della collezione Métiers d'art firmata da Matthieu Blazy per Chanel.",
+                    "Nella cornice storica di Palazzo Farnese, abiti lavorati a mano, dettagli preziosi e richiami al grande cinema italiano hanno trasformato la passerella in un racconto visivo applaudito da ospiti e addetti ai lavori.",
+                    "Un evento che conferma il legame stretto tra le maison parigine e la tradizione manifatturiera e artistica della Capitale."
+                ]
+            },
+            {
+                id: "zendaya-premiere-dune-3-look",
+                dataISO: "2026-12-04",
+                dataVisibile: "04 Dicembre 2026",
+                titolo: "Zendaya incanta la première di Dune 3 con un doppio cambio Jean Paul Gaultier",
+                breve: "A Los Angeles l'attrice e lo stylist Law Roach rilanciano il method dressing tra archivio couture 1999 e richiami all'universo Fremen.",
+                foto: "img/img:zendaya.webp",
+                alt: "Zendaya sul red carpet della première di Dune 3",
+                approfondimento: [
+                    "Alla première losangelina di Dune 3, Zendaya ha trasformato il red carpet in un vero racconto visivo grazie a un doppio cambio d'abito firmato Jean Paul Gaultier.",
+                    "Accanto allo stylist Law Roach, l'attrice ha alternato un capo d'archivio Couture del 1999 caratterizzato da maxi-oblò a una tuta ispirata all'estetica Fremen, confermando la sua capacità di legare moda e personaggio cinematografico."
+                ]
+            },
+            {
+                id: "andreas-muller-vince-grande-fratello-vip-2026",
+                dataISO: "2026-12-04",
+                dataVisibile: "04 Dicembre 2026",
+                titolo: "Andreas Müller dopo il Grande Fratello Vip: le prime emozioni fuori dalla Casa",
+                breve: "Conclusa la nona edizione del reality con la vittoria al televoto, il ballerino racconta il ritorno alla quotidianità accanto a Veronica Peparini e alle due gemelle.",
+                foto: "img/img:andreasmuller.webp",
+                alt: "Andreas Müller vincitore del Grande Fratello Vip 2026",
+                approfondimento: [
+                    "Si sono appena spenti i riflettori sulla nona edizione del Grande Fratello Vip, chiusa con la vittoria di Andreas Müller al termine di un percorso durato settantacinque giorni nella Casa più spiata d'Italia.",
+                    "Fuori dal gioco, l'attenzione del pubblico si è spostata subito sul suo ritorno in famiglia, tra l'abbraccio con la moglie Veronica Peparini e le gemelle Ginevra e Penelope, rimaste lontane per tutta la durata del programma.",
+                    "Tra bilanci sull'esperienza televisiva, rapporti nati durante la convivenza e primi progetti dopo il reality, il vincitore resta al centro dei commenti sui social."
+                ]
+            },
+            {
+                id: "documentario-chiara-ferragni",
+                dataISO: "2026-12-03",
+                dataVisibile: "03 Dicembre 2026",
+                titolo: "L'uscita del documentario di Chiara Ferragni: cosa racconta davvero",
+                breve: "Il nuovo documentario dedicato a Chiara Ferragni ripercorre la sua vita personale e professionale, mostrando anche le difficoltà affrontate negli ultimi anni.",
+                foto: "img/img:chiara.webp",
+                alt: "Ciak cinematografico illuminato su sfondo scuro",
+                approfondimento: [
+                    "L'uscita del nuovo documentario dedicato a Chiara Ferragni ha subito acceso l'attenzione del pubblico e dei social, riportando al centro della discussione il confine tra vita privata e racconto pubblico.",
+                    " Dopo un lungo periodo di silenzio, Ferragni decide di raccontare la propria versione dei fatti, mostrando anche il lato più fragile della sua vita privata.",
+                    "Come spesso accade attorno alla sua figura, le reazioni si sono divise immediatamente tra chi ha apprezzato il taglio più intimo e chi continua a osservare con spirito critico ogni sua mossa mediatica."
+                ]
+            }
+        ];
+
+        const feedEl = document.getElementById("feed-notizie");
+        const pannelloEl = document.getElementById("pannello-dettaglio");
+
+        function costruisciFeed() {
+            feedEl.innerHTML = "";
+
+            const notizieOrdinate = [...NOTIZIE].sort((a, b) => b.dataISO.localeCompare(a.dataISO));
+
+            notizieOrdinate.forEach((notizia) => {
+                const articolo = document.createElement("article");
+                articolo.className = "notizia-item";
+                articolo.onclick = () => apriDettaglio(notizia.id);
+
+                articolo.innerHTML = `
+                    <div class="notizia-foto-box">
+                        <img src="${notizia.foto}" alt="${notizia.alt}" loading="lazy">
+                    </div>
+                    <div>
+                        <span class="notizia-data">${notizia.dataVisibile}</span>
+                        <h3>${notizia.titolo}</h3>
+                        <p class="notizia-breve">${notizia.breve}</p>
+                        <span class="link-leggi">Leggi l'approfondimento →</span>
+                    </div>
+                `;
+
+                feedEl.appendChild(articolo);
+            });
+        }
+
+        function apriDettaglio(idNotizia) {
+            const notizia = NOTIZIE.find((item) => item.id === idNotizia);
+            if (!notizia) return;
+
+            document.getElementById("dettaglio-data").textContent = notizia.dataVisibile;
+            document.getElementById("dettaglio-titolo").textContent = notizia.titolo;
+
+            const imgEl = document.getElementById("dettaglio-img");
+            imgEl.src = notizia.foto;
+            imgEl.alt = notizia.alt;
+
+            const testoEl = document.getElementById("dettaglio-testo");
+            testoEl.innerHTML = "";
+            notizia.approfondimento.forEach((paragrafo) => {
+                const p = document.createElement("p");
+                p.textContent = paragrafo;
+                testoEl.appendChild(p);
+            });
+
+            pannelloEl.classList.add("aperta");
+            document.body.style.overflow = "hidden";
+        }
+
+        function chiudiDettaglio() {
+            pannelloEl.classList.remove("aperta");
+            document.body.style.overflow = "";
+        }
+
+        function chiudiSeSfondo(evento) {
+            if (evento.target === pannelloEl) {
+                chiudiDettaglio();
+            }
+        }
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape" && pannelloEl.classList.contains("aperta")) {
+                chiudiDettaglio();
+            }
+        });
+
+        costruisciFeed();
+    </script>
+</body>
+</html>
