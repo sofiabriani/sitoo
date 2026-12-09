@@ -21,7 +21,7 @@
             --superficie: #ffffff;       /* Bianco per i riquadri di lettura */
             --inchiostro: #171513;       /* Nero carbone per i testi */
             --inchiostro-soft: #1b1b1b;  /* Grigio caldo per didascalie e riassunti */
-            --oro: #7b1e1e;              /* Oro sobrio per dettagli e date */
+            --oro: #7b1e1e;              /* Bordeaux/Oro sobrio per dettagli e date */
             --bordo: #e6dfd3;            /* Linea sottile per separare le notizie */
         }
 
@@ -116,7 +116,7 @@
             color: var(--inchiostro);
         }
 
-        /* --- SEZIONE NOTIZIE IN ORDINE CRONOLOGICO --- */
+        /* --- SEZIONE PRINCIPALE --- */
         .sezione-feed {
             max-width: 780px;
             margin: 0 auto;
@@ -125,10 +125,10 @@
 
         .intestazione-sezione {
             display: flex;
-            align-items: baseline;
+            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 1rem;
             padding-bottom: 1rem;
             margin-bottom: 2.5rem;
             border-bottom: 1px solid var(--bordo);
@@ -145,6 +145,84 @@
             color: var(--inchiostro-soft);
         }
 
+        /* --- STILE DEI 3 BLOCCHI CATEGORIA --- */
+        .griglia-categorie {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card-categoria {
+            background-color: var(--superficie);
+            border: 1px solid var(--bordo);
+            border-radius: 12px;
+            padding: 2.2rem 2rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .card-categoria:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+            border-color: var(--oro);
+        }
+
+        .card-categoria-numero {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--oro);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-categoria h3 {
+            font-size: 2rem;
+            line-height: 1.15;
+            color: var(--inchiostro);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-categoria p {
+            font-size: 0.92rem;
+            color: var(--inchiostro-soft);
+        }
+
+        .freccia-categoria {
+            font-size: 1.5rem;
+            color: var(--oro);
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+
+        .card-categoria:hover .freccia-categoria {
+            transform: translateX(6px);
+        }
+
+        .btn-indietro {
+            background-color: transparent;
+            color: var(--inchiostro);
+            border: 1px solid var(--inchiostro);
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-indietro:hover {
+            background-color: var(--inchiostro);
+            color: #ffffff;
+        }
+
+        /* --- SEZIONE NOTIZIE IN ORDINE CRONOLOGICO --- */
         .notizia-item {
             display: grid;
             grid-template-columns: 240px 1fr;
@@ -322,6 +400,14 @@
                 padding: 3.5rem 1.2rem;
             }
 
+            .card-categoria {
+                padding: 1.6rem 1.4rem;
+            }
+
+            .card-categoria h3 {
+                font-size: 1.65rem;
+            }
+
             .notizia-item {
                 grid-template-columns: 1fr;
                 gap: 1rem;
@@ -351,14 +437,55 @@
         </div>
     </header>
 
-    <!-- ELENCO SCORREVOLE ORDINATO AUTOMATICAMENTE DALLA PIÙ RECENTE -->
+    <!-- SEZIONE PRINCIPALE CON LE 3 PARTI -->
     <main id="notizie" class="sezione-feed">
-        <div class="intestazione-sezione">
-            <h2>Ultime uscite</h2>
 
+        <!-- VISTA 1: SOLO I 3 TITOLI DELLE SEZIONI -->
+        <div id="vista-categorie">
+            <div class="intestazione-sezione">
+                <h2>Sezioni della rivista</h2>
+            </div>
+
+            <div class="griglia-categorie">
+                <article class="card-categoria" onclick="apriCategoria('tv')">
+                    <div>
+                        <span class="card-categoria-numero">Sezione 01 · 5 articoli</span>
+                        <h3>TV, Reality & Interviste</h3>
+                        <p>I programmi più seguiti, i vincitori dei talent e le confessioni in studio da Belve a Verissimo.</p>
+                    </div>
+                    <span class="freccia-categoria">→</span>
+                </article>
+
+                <article class="card-categoria" onclick="apriCategoria('musica')">
+                    <div>
+                        <span class="card-categoria-numero">Sezione 02 · 5 articoli</span>
+                        <h3>Musica, Cinema & Moda</h3>
+                        <p>I red carpet internazionali, le sfilate d'alta moda, i dischi più ascoltati e i grandi eventi.</p>
+                    </div>
+                    <span class="freccia-categoria">→</span>
+                </article>
+
+                <article class="card-categoria" onclick="apriCategoria('amori')">
+                    <div>
+                        <span class="card-categoria-numero">Sezione 03 · 5 articoli</span>
+                        <h3>Amori, Famiglia & Cronaca Rosa</h3>
+                        <p>Le storie personali, i divorzi chiacchierati, i compleanni e i retroscena della vita privata.</p>
+                    </div>
+                    <span class="freccia-categoria">→</span>
+                </article>
+            </div>
         </div>
 
-        <div id="feed-notizie"></div>
+        <!-- VISTA 2: ELENCO NOTIZIE QUANDO CLICCHI SU UNA SEZIONE -->
+        <div id="vista-elenco-notizie" style="display: none;">
+            <div class="intestazione-sezione">
+                <h2 id="titolo-categoria-attiva"></h2>
+                <button class="btn-indietro" onclick="tornaAlleCategorie()">← Tutte le sezioni</button>
+            </div>
+
+            <div id="feed-notizie"></div>
+        </div>
+
     </main>
 
     <!-- SCHEDA DI APPROFONDIMENTO QUANDO CLICCHI SU UNA NOTIZIA -->
@@ -381,11 +508,9 @@
         <p><strong>VIP LIFE</strong> — a cura di Sofia Briani </p>
     </footer>
 
-   
-
-<script>
+    <script>
         const NOTIZIE = [
-           {
+            {
                 id: "tony-effe-belve-fagnani",
                 dataISO: "2026-12-01",
                 dataVisibile: "01 Dicembre 2026",
@@ -399,7 +524,7 @@
                     "Non sono mancati passaggi più intimi sul rapporto con il denaro, sulle difficoltà superate e su come si è evoluto il suo modo di stare sotto i riflettori, regalando clip destinate a far discutere ben oltre la messa in onda."
                 ]
             },
-        {
+            {
                 id: "alex-fontana-vincitore-x-factor-2026",
                 dataISO: "2026-12-04",
                 dataVisibile: "04 Dicembre 2026",
@@ -465,7 +590,7 @@
                     "Tra sorrisi, baci e grande complicità, la coppia ha colto l'occasione anche per chiarire con ironia le voci circolate sull'anello regalato da Totti, confermando un momento di grande serenità."
                 ]
             },
-        {
+            {
                 id: "aurora-ramazzotti-compie-30-anni",
                 dataISO: "2026-12-05",
                 dataVisibile: "05 Dicembre 2026",
@@ -582,21 +707,63 @@
                 alt: "Ciak cinematografico illuminato su sfondo scuro",
                 approfondimento: [
                     "L'uscita del nuovo documentario dedicato a Chiara Ferragni ha subito acceso l'attenzione del pubblico e dei social, riportando al centro della discussione il confine tra vita privata e racconto pubblico.",
-                    " Dopo un lungo periodo di silenzio, Ferragni decide di raccontare la propria versione dei fatti, mostrando anche il lato più fragile della sua vita privata.",
+                    "Dopo un lungo periodo di silenzio, Ferragni decide di raccontare la propria versione dei fatti, mostrando anche il lato più fragile della sua vita privata.",
                     "Come spesso accade attorno alla sua figura, le reazioni si sono divise immediatamente tra chi ha apprezzato il taglio più intimo e chi continua a osservare con spirito critico ogni sua mossa mediatica."
                 ]
             }
         ];
 
+        const GRUPPI_CATEGORIE = {
+            tv: {
+                titolo: "TV, Reality & Interviste",
+                ids: [
+                    "maria-de-filippi-che-tempo-che-fa-6-dicembre-2026",
+                    "alberto-matano-belve-8-dicembre-2026",
+                    "simona-izzo-a-verissimo-6-dicembre-2026",
+                    "alex-fontana-vincitore-x-factor-2026",
+                    "andreas-muller-vince-grande-fratello-vip-2026"
+                ]
+            },
+            musica: {
+                titolo: "Musica, Cinema & Moda",
+                ids: [
+                    "taylor-swift-academy-womens-luncheon-dicembre-2026",
+                    "zendaya-premiere-dune-3-look",
+                    "chanel-roma-palazzo-farnese-2026",
+                    "geolier-primo-spotify-wrapped-2026",
+                    "tony-effe-belve-fagnani"
+                ]
+            },
+            amori: {
+                titolo: "Amori, Famiglia & Cronaca Rosa",
+                ids: [
+                    "christina-ricci-divorzio-ex-marito-9-dicembre-2026",
+                    "francesco-totti-noemi-bocchi-sorpresa-tv-2026",
+                    "aurora-ramazzotti-compie-30-anni",
+                    "brad-pitt-e-ines-de-ramon-relazione",
+                    "documentario-chiara-ferragni"
+                ]
+            }
+        };
+
+        const vistaCategorieEl = document.getElementById("vista-categorie");
+        const vistaElencoEl = document.getElementById("vista-elenco-notizie");
+        const titoloCategoriaEl = document.getElementById("titolo-categoria-attiva");
         const feedEl = document.getElementById("feed-notizie");
         const pannelloEl = document.getElementById("pannello-dettaglio");
 
-        function costruisciFeed() {
+        function apriCategoria(chiaveCategoria) {
+            const gruppo = GRUPPI_CATEGORIE[chiaveCategoria];
+            if (!gruppo) return;
+
+            titoloCategoriaEl.textContent = gruppo.titolo;
             feedEl.innerHTML = "";
 
-            const notizieOrdinate = [...NOTIZIE].sort((a, b) => b.dataISO.localeCompare(a.dataISO));
+            const notizieFiltrate = NOTIZIE
+                .filter((notizia) => gruppo.ids.includes(notizia.id))
+                .sort((a, b) => b.dataISO.localeCompare(a.dataISO));
 
-            notizieOrdinate.forEach((notizia) => {
+            notizieFiltrate.forEach((notizia) => {
                 const articolo = document.createElement("article");
                 articolo.className = "notizia-item";
                 articolo.onclick = () => apriDettaglio(notizia.id);
@@ -615,6 +782,16 @@
 
                 feedEl.appendChild(articolo);
             });
+
+            vistaCategorieEl.style.display = "none";
+            vistaElencoEl.style.display = "block";
+            document.getElementById("notizie").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function tornaAlleCategorie() {
+            vistaElencoEl.style.display = "none";
+            vistaCategorieEl.style.display = "block";
+            document.getElementById("notizie").scrollIntoView({ behavior: "smooth" });
         }
 
         function apriDettaglio(idNotizia) {
@@ -656,8 +833,6 @@
                 chiudiDettaglio();
             }
         });
-
-        costruisciFeed();
     </script>
 </body>
 </html>
